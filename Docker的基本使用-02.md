@@ -53,11 +53,12 @@ docker exec -it mysql5.7 bash
 docker login --username=157****7536 registry.cn-hangzhou.aliyuncs.com
 docker tag f008d8ff927d registry.cn-hangzhou.aliyuncs.com/lyps/mysql5.7
 docker push registry.cn-hangzhou.aliyuncs.com/lyps/mysql5.7
-
+```
 10.不小心把容器关闭了.想重新启动
    此时你用`docker ps -a` 能观察到你最近的容器使用记录.并且能`捕捉到你的容器ID`
-  所以你可以采用`docker start/stop/restart 容器ID `来实现启动/关闭/重启的操作.
-```
+   
+   所以你可以采用`docker start/stop/restart 容器ID `来实现启动/关闭/重启的操作.
+
 
 > 参考文章:
 
