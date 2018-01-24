@@ -55,8 +55,8 @@ docker tag f008d8ff927d registry.cn-hangzhou.aliyuncs.com/lyps/mysql5.7
 docker push registry.cn-hangzhou.aliyuncs.com/lyps/mysql5.7
 
 10.不小心把容器关闭了.想重新启动
-   此时你用docker ps -a 能观察到你最近的容器使用记录.
-  所以你可以采用docker start/stop/restart 容器ID 来实现启动/关闭/重启的操作.
+   此时你用`docker ps -a` 能观察到你最近的容器使用记录.
+  所以你可以采用`docker start/stop/restart 容器ID `来实现启动/关闭/重启的操作.
 ```
 
 > 参考文章:
