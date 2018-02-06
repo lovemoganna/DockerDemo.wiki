@@ -67,6 +67,7 @@ docker logs 5817938c3f6e 2>&1 | grep 'User: ' | tail -n1
 
 12. 进入Mysql容器内部
     docker exec -it mysql5.7 /bin/bash
+
 13. 查看mysql的配置文件
     /etc/mysql/mysql.conf.d
 
@@ -80,7 +81,55 @@ datadir         = /var/lib/mysql
 # By default we only accept connections from localhost
 #bind-address   = 127.0.0.1
 # Disabling symbolic-links is recommended to prevent assorted security risks
+
+14. docker启动mysql成功,但是主机中的workbench无法连接数据库    
     
+需要进入宿主机中的mysql中,修改密码,授权.
+
+vi /etc/mysql/mysql.conf.d/mysqld.cnf
+#bind-address           = 127.0.0.1     #注释掉
+
+进入容器后启动mysql服务：
+service mysql start
+
+登陆mysql：
+mysql -u root -p
+（空密码，直接回车）
+进入以后use mysql数据库：
+mysql> use mysql;
+
+添加root用户可以远程访问：
+mysql> grant all privileges on *.* to 'root'@'%' identified by '123456';
+上面123456就是你新设置的密码
+mysql> update `mysql`.`user` set `Grant_priv` = 'Y' where `user` = 'root';
+mysql> delete from user where user='root' and host='localhost';
+mysql> flush privileges;
+
+退出mysql：
+mysql> exit
+
+退出容器，保存容器至镜像
+docker commit mysql5.7
+
+从镜像正式启动容器：
+重新输入第二步 配置信息 的命令,
+即  docker run -p 3306:3306 --name mysql5.7 -v /data/mysql5.7/conf:/etc/mysql/conf.d -v /data/mysql5.7/datadir:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root -d mysql:5.7
+
+15. 启动之后遇到的问题:WARNING: IPv4 forwarding is disabled. Networking will not work.
+    解决办法：
+   # vi /etc/sysctl.conf
+   或者
+   # vi /usr/lib/sysctl.d/00-system.conf
+   添加如下代码：
+    net.ipv4.ip_forward=1
+
+   重启network服务
+   # systemctl restart network
+
+   查看是否修改成功
+   # sysctl net.ipv4.ip_forward
+
+如果返回为“net.ipv4.ip_forward = 1”则表示成功了
 ```
 > 参考文章:
 
