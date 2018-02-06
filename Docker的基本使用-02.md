@@ -64,6 +64,23 @@ docker push registry.cn-hangzhou.aliyuncs.com/lyps/mysql5.7
 
   docker容器启动时的root用户的密码是随机分配的。所以，通过这种方式就可以得到容器的root用户的密码了。
 docker logs 5817938c3f6e 2>&1 | grep 'User: ' | tail -n1 
+
+12. 进入Mysql容器内部
+    docker exec -it mysql5.7 /bin/bash
+13. 查看mysql的配置文件
+    /etc/mysql/mysql.conf.d
+
+ 查看mysqld.cnf文件
+   
+[mysqld]
+pid-file        = /var/run/mysqld/mysqld.pid
+socket          = /var/run/mysqld/mysqld.sock
+datadir         = /var/lib/mysql
+#log-error      = /var/log/mysql/error.log
+# By default we only accept connections from localhost
+#bind-address   = 127.0.0.1
+# Disabling symbolic-links is recommended to prevent assorted security risks
+    
 ```
 > 参考文章:
 
