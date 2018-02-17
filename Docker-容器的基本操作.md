@@ -1,9 +1,13 @@
 Docker容器的相关
 ***
 
-1.以centos为例子展开说明
+## 以centos为例子展开说明
 删除一个容器:
 `docker rm  (后面跟centos在容器中的tag或者id)`
+
+删除images，通过image的id来指定删除谁
+
+`docker rmi <image id>`
 
 运行并给容器起个名字
 `docker run --name xxx centos /bin/echo/'hello'`
