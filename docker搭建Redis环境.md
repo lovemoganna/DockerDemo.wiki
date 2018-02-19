@@ -17,74 +17,69 @@ yum install git
 
 ## 2.安装Redis
 
-### 1.使用Dockerfile安装
+### 1.拉取网易蜂巢的镜像
 ```
-    # "ported" by Adam Miller <maxamillion@fedoraproject.org> from  
-    #   https://github.com/fedora-cloud/Fedora-Dockerfiles  
-    #  
-    # Originally written for Fedora-Dockerfiles by  
-    #   Aditya Patawari <adimania@fedoraproject.org>  
-      
-    FROM centos:centos7  
-    MAINTAINER The CentOS Project <cloud-ops@centos.org>  
-      
-    RUN yum -y update; yum clean all  
-    RUN yum -y install epel-release; yum clean all  
-    RUN yum -y install redis; yum clean all  
-      
-    EXPOSE 6379  
-      
-    # log on stdout instead of writing to file  
-    RUN sed -i 's/^\(logfile\s*\).*$/\1""/g' /etc/redis.conf  
-      
-    # Fix permissions to allow for running on openshift  
-    COPY fix-permissions.sh ./  
-    RUN ./fix-permissions.sh /var/log/redis/ && \  
-        ./fix-permissions.sh /var/lib/redis/  
-      
-    # By default will run as random user on openshift and the redis user (997)  
-    # everywhere else  
-    USER 997  
-          
-    ENTRYPOINT ["redis-server"]  
-    CMD ["/etc/redis.conf", "--bind", "0.0.0.0"]  
 ```
-### 2.脚本
+### 2.启动3个不同端口的Redis容器
+### 3.查看不同端口的Docker容器的内网IP
+`docker inspect container_id`
 ```
-    <span style="font-size:18px;">#!/bin/sh  
-    # Taken from https://raw.githubusercontent.com/openshift/sti-base/master/bin/fix-permissions  
-    # Fix permissions on the given directory to allow group read/write of   
-    # regular files and execute of directories.  
-    chgrp -R 0 $1  
-    chmod -R g+rw $1  
-    find $1 -type d -exec chmod g+x {} +</span>  
-```
-### 3.构建Redis镜像
-别落下后面那个  .
-```
-docker build -t centos7/redis:centos7 .
-```
-### 4.检查镜像
+1. redis-6379  172.17.0..2:6379
+ "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "a15ddff020158933bfa0e5619ed9deebee0ab8c683bcd0073549de967ca4dcfc",
+                    "EndpointID": "a3a178747b20fb9a3a6ea6a7183fff45c5c7a6234e70f03a5c39b43962a3207b",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.2",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "02:42:ac:11:00:02",
+                    "DriverOpts": null
+                }
+            }
 
-### 5.启动Redis
-```
-docker run -d -p 6379:6379 centos7/redis:centos7  
-```
-### 6.创建多实例
-```
-docker run -d -p 6479:6479 centos7/redis:centos7  
-```
+2. redis-6380  172.17.0.3:6380
+  
+"Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "a15ddff020158933bfa0e5619ed9deebee0ab8c683bcd0073549de967ca4dcfc",
+                    "EndpointID": "16124400ea2ea6c6ba361d6ac7481796251d45fa7c121d05c3340fd76b84d289",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.3",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "02:42:ac:11:00:03",
+                    "DriverOpts": null
+                }
+            }
 
-### 7.查询容器的pid
-```
-docker inspect --format "{{ .State.Pid}}" <container-id> 
-```
+3. redis-6381   172.17.0.4:6381
 
-### 8.通过得到的Pid执行 
-```
-nsenter --target 6537 --mount --uts --ipc --net --pid  
-```
-### 9.进入容器内部
-```
-
+ "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "a15ddff020158933bfa0e5619ed9deebee0ab8c683bcd0073549de967ca4dcfc",
+                    "EndpointID": "e5a981a652230e57b2f8b0c010c7aa31eb1c75c4748c204d0bd2e84bc6183f78",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.4",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "02:42:ac:11:00:04",
+                    "DriverOpts": null
+                }
+            }
 ```
