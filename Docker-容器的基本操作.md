@@ -9,6 +9,9 @@ Docker容器的相关
 
 `docker rmi <image id>`
 
+强制删除镜像
+`docker rmi -f <image id>`
+
 运行并给容器起个名字
 `docker run --name xxx centos /bin/echo/'hello'`
 xxx就是你起的名
