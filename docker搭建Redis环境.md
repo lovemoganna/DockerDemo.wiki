@@ -15,16 +15,25 @@ yum install git
 
 [更加详细的步骤](https://www.cnblogs.com/xsilence/p/6001938.html)
 
-## 2.安装Redis
+## 2.安装Redis集群-1主2从
 
 ### 1.拉取网易蜂巢的镜像
 ```
+docker pull hub.c.163.com/library/redis:latest
 ```
 ### 2.启动3个不同端口的Redis容器
+```
+docker run --name r-6379 -p 6379:6379 -d hub.c.163.com/library/redis
+docker run --name r-6380 -p 6380:6379 -d hub.c.163.com/library/redis
+docker run --name r-6381 -p 6381:6379 -d hub.c.163.com/library/redis
+```
 ### 3.查看不同端口的Docker容器的内网IP
+先用`docker ps` 列出正在运行的容器
+
+然后用下面的命令查容器的内网IP
 `docker inspect container_id`
 ```
-1. redis-6379  172.17.0..2:6379
+1. redis-6379  172.17.0.2 6379
  "Networks": {
                 "bridge": {
                     "IPAMConfig": null,
@@ -43,7 +52,7 @@ yum install git
                 }
             }
 
-2. redis-6380  172.17.0.3:6380
+2. redis-6380  172.17.0.3 6380
   
 "Networks": {
                 "bridge": {
@@ -63,7 +72,7 @@ yum install git
                 }
             }
 
-3. redis-6381   172.17.0.4:6381
+3. redis-6381   172.17.0.4 6381
 
  "Networks": {
                 "bridge": {
@@ -83,3 +92,50 @@ yum install git
                 }
             }
 ```
+可以看出三个Redis的内网如下:
+```
+redis-6379：172.17.0.2:6379
+redis-6380：172.17.0.3:6379
+redis-6381：172.17.0.4:6379
+```
+## 3.集群分布
+r-6379为主机,其余2为从机.
+
+进入容器内部
+
+`docker exec -ti 83e5db6dd43d /bin/bash`
+
+可以进入Redis的客户端查看集群搭建情况
+
+输入`redis-cli`进入Redis客户端
+
+输入命令查看`info replication`查看集群搭建情况,如下:
+![](http://upload-images.jianshu.io/upload_images/7505161-bec5734316157ac1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+可以看出这是我搭建好的情况.
+
+未配置前，三台redis均为 master主机
+
+### 输入命令,配置从机
+```
+分别在r-6380和r-6381使用 SLAVEOF 172.17.0.2 6379 命令
+在r-6379 使用 info replication 命令，验证主从关系是否配置成功
+```
+## 配置哨兵模式
+
+可行性:基于现有的3台Redis容器服务，互相启动一个Redis哨兵
+
+```
+1. 分别进入3台Redis容器内部
+2. 使用 docker exec -ti 容器ID /bin/bash 分别进入三个Redis容器
+3. 进入根目录,输入cd /.
+4. 相当于你进入一个新的系统,没有vi&&vim服务,所以需要我们更新和安装vim服务,很可怕,三个容器内部都要这么干.
+   apt-get update                apt-get install vim –y
+5. 编辑 sentinel.conf文件   输入后面的内容   sentinel monitor host6379 172.17.0.3 6379 1
+6. 使用 redis-sentinel /sentinel.conf 启动Redis哨兵监控
+7. ps -ef | grep redis,可以看到redis-server和redis-sentinel正在运行
+```
+
+## 验证方法
+
+1. docker ps && docker stop imgae_id(可以关闭主机6379的容器) && 进入1380或者6381容器,打开哨兵监控,就可以看到他们之间又选出了一个主机工作.
