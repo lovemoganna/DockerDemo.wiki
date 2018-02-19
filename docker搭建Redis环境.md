@@ -33,7 +33,7 @@ docker run --name r-6381 -p 6381:6379 -d hub.c.163.com/library/redis
 然后用下面的命令查容器的内网IP
 `docker inspect container_id`
 ```
-1. redis-6379  172.17.0.2 6379
+1. redis-6379  172.17.0.2
  "Networks": {
                 "bridge": {
                     "IPAMConfig": null,
@@ -52,7 +52,7 @@ docker run --name r-6381 -p 6381:6379 -d hub.c.163.com/library/redis
                 }
             }
 
-2. redis-6380  172.17.0.3 6380
+2. redis-6380  172.17.0.3 
   
 "Networks": {
                 "bridge": {
@@ -72,7 +72,7 @@ docker run --name r-6381 -p 6381:6379 -d hub.c.163.com/library/redis
                 }
             }
 
-3. redis-6381   172.17.0.4 6381
+3. redis-6381   172.17.0.4 
 
  "Networks": {
                 "bridge": {
@@ -135,7 +135,15 @@ r-6379为主机,其余2为从机.
 6. 使用 redis-sentinel /sentinel.conf 启动Redis哨兵监控
 7. ps -ef | grep redis,可以看到redis-server和redis-sentinel正在运行
 ```
+![](http://upload-images.jianshu.io/upload_images/7505161-b4d6a4f252a66312.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 ## 验证方法
 
-1. docker ps && docker stop imgae_id(可以关闭主机6379的容器) && 进入1380或者6381容器,打开哨兵监控,就可以看到他们之间又选出了一个主机工作.
+docker ps && docker stop imgae_id(可以关闭主机6379的容器) && 进入1380或者6381容器,打开哨兵监控,就可以看到他们之间又选出了一个主机工作.
+
+关闭6379主机做出的测试:
+
+这样就选择出6380作为新的主机工作了.
+
+![](http://upload-images.jianshu.io/upload_images/7505161-b72f0e1324c3bd42.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
