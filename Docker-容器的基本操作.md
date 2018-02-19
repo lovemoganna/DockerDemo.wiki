@@ -55,3 +55,8 @@ xxxx为刚才查出来的容器的id号
 如果你在前一个终端里面输入`docker stop xxxx`(xxxx是当前容器的id号)
 
 再次在后一个终端运行`docker logs --follow xxxx`会发现,没有日志显示了.
+
+
+如果是Dockerfile构建的镜像
+
+`docker bulid -t redis:3.2 .`就构建成功了名字为redis,tag为3.2的docker容器.
