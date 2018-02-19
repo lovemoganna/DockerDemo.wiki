@@ -147,3 +147,18 @@ docker ps && docker stop imgae_id(可以关闭主机6379的容器) && 进入1380
 
 ![](http://upload-images.jianshu.io/upload_images/7505161-b72f0e1324c3bd42.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
+## 保存镜像
+
+别忘了保存镜像
+```
+docker commit 容器Name/容器ID
+
+三个都保存一下
+比如:
+docker commit r-6379
+docker commit r-6380
+docker commit r-6381
+```
+
+## 参考文章
+[Centos7下Docker环境下搭建简单的Redis集群](https://segmentfault.com/a/1190000010131816)
