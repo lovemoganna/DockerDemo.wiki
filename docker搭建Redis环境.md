@@ -1,4 +1,4 @@
-## 1.先安装git服务
+## 先安装git服务
 ```
 1. 删除旧版本
 yum remove git
@@ -15,13 +15,13 @@ yum install git
 
 [更加详细的步骤](https://www.cnblogs.com/xsilence/p/6001938.html)
 
-## 2.安装Redis集群-1主2从
+## 安装Redis集群-1主2从
 
-### 1.拉取网易蜂巢的镜像
+### 拉取网易蜂巢的镜像
 ```
 docker pull hub.c.163.com/library/redis:latest
 ```
-### 2.启动3个不同端口的Redis容器
+### 启动3个不同端口的Redis容器
 ```
 docker run --name r-6379 -p 6379:6379 -d hub.c.163.com/library/redis
 docker run --name r-6380 -p 6380:6379 -d hub.c.163.com/library/redis
