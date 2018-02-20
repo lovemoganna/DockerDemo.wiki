@@ -163,5 +163,46 @@ docker commit r-6380
 docker commit r-6381
 ```
 
+## 三主三从的参考
+```
+docker run --name r-6382 -p 6382:6379 -d hub.c.163.com/library/redis
+docker run --name r-6383 -p 6383:6379 -d hub.c.163.com/library/redis
+docker run --name r-6384 -p 6384:6379 -d hub.c.163.com/library/redis
+
+内网IP对照:
+6379 172.17.0.3
+6380 172.17.0.2
+6381 172.17.0.4
+
+SLAVEOF 172.17.0.3 6379
+sentinel monitor host6379 172.17.0.3 6379 1
+
+6382 172.17.0.5(主)
+6383 172.17.0.6(从)
+6384 172.17.0.7(从)
+
+进入客户端
+分别在6383&6384输入
+SLAVEOF 172.17.0.5 6379
+sentinel monitor host6379 172.17.0.5 6379 1
+
+
+docker run --name r-6385 -p 6385:6379 -d hub.c.163.com/library/redis
+docker run --name r-6386 -p 6386:6379 -d hub.c.163.com/library/redis
+docker run --name r-6387 -p 6387:6379 -d hub.c.163.com/library/redis
+
+
+内网IP对照:
+6385 172.17.0.8
+6386 172.17.0.9
+6387 172.17.0.10
+
+进入客户端
+分别在6383&6384输入
+SLAVEOF 172.17.0.8 6379
+分别在6385&6386&6387输入
+sentinel monitor host6379 172.17.0.8 6379 1
+```
+
 ## 参考文章
 [Centos7下Docker环境下搭建简单的Redis集群](https://segmentfault.com/a/1190000010131816)
