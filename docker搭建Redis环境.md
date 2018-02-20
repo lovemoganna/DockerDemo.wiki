@@ -135,7 +135,10 @@ r-6379为主机,其余2为从机.
 6. 使用 redis-sentinel /sentinel.conf 启动Redis哨兵监控
 7. ps -ef | grep redis,可以看到redis-server和redis-sentinel正在运行
 ```
-![](http://upload-images.jianshu.io/upload_images/7505161-b4d6a4f252a66312.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+这是搭建成功的显示
+
+![](http://upload-images.jianshu.io/upload_images/7505161-2b3bcc8a07137678.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
 
 ## 验证方法
 
