@@ -131,7 +131,7 @@ r-6379为主机,其余2为从机.
 3. 进入根目录,输入cd /
 4. 相当于你进入一个新的系统,没有vi & vim服务的支持,所以需要我们更新和安装vim服务,很可怕,三个容器内部都要这么干.
    apt-get update                apt-get install vim –y
-5. 编辑 sentinel.conf文件   输入后面的内容   sentinel monitor host6379 172.17.0.3 6379 1
+5. 编辑 sentinel.conf文件   输入后面的内容   sentinel monitor host6379 172.17.0.2 6379 1
 6. 使用 redis-sentinel /sentinel.conf 启动Redis哨兵监控
 7. ps -ef | grep redis,可以看到redis-server和redis-sentinel正在运行
 ```
