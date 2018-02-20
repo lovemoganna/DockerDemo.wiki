@@ -148,7 +148,7 @@ docker ps && docker stop imgae_id(可以关闭主机6379的容器) && 进入1380
 
 这样就选择出6380作为新的主机工作了.
 
-![](http://upload-images.jianshu.io/upload_images/7505161-b72f0e1324c3bd42.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
 
 ## 保存镜像
 
